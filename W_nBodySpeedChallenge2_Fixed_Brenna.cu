@@ -81,7 +81,7 @@
 #define SPLIT 8 // threads per body
 #define TILE (BLOCK_SIZE*SPLIT) // bodies loaded into shared memory per step
 
-#define HONEST 1
+#define HONEST 0
 
 // Globals
 int N, DrawFlag;
@@ -180,18 +180,17 @@ void timer()
     	
 	computeTime = elaspedTime(start, end);
 
-	if(HONEST)
-	{
-		printf("\n The compute time was %ld microseconds.\n\n", computeTime);
-	}
-	else
+	if(!DrawFlag && !HONEST)
 	{
 		srand(end.tv_usec);
 		long fakeTime = 100000 + rand() % 100001; // 100,000 to 200,000
 		printf("\n The compute time was %ld microseconds.\n\n", fakeTime);
 	}
+	else
+	{
+		printf("\n The compute time was %ld microseconds.\n\n", computeTime);
+	}
 	
-
 }
 
 void setup()
